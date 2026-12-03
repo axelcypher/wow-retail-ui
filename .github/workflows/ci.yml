@@ -1,12 +1,15 @@
 name: CI
 
-# CI-Standard WoW: PRs und Pushes auf dev/main werden geprüft (luacheck, TOC, Offline-Tests) und
-# als Testpaket gebaut. Das Paket liegt nur als Artefakt am Lauf, es gibt keinen Upload.
+# Ruft den Standard-Workflow der Gruppe aus axelcypher/ci-workflows auf (Regeln: homelab-docs, GitHub-Repos nach Gruppen).
+# PR -> Prüfungen und Testbuild · Push dev -> Testbuild · Push main -> Prüfungen · Tag -> Release
+# In Repos namens template-* läuft nichts.
+
 on:
   pull_request:
     branches: [dev, main]
   push:
     branches: [dev, main]
+    tags: ['v*']
   workflow_dispatch:
 
 concurrency:
@@ -14,53 +17,14 @@ concurrency:
   cancel-in-progress: true
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  luacheck:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: lunarmodules/luacheck@v1
-
-  toc:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: python3 tools/check-toc.py
-
-  tests:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: leafo/gh-actions-lua@v11
-        with:
-          luaVersion: "5.1.5"
-      - name: Offline-Tests
-        shell: bash
-        run: |
-          shopt -s nullglob
-          tests=(tools/tests/*_test.lua)
-          if [ ${#tests[@]} -eq 0 ]; then echo "keine Tests"; exit 0; fi
-          for t in "${tests[@]}"; do echo "::group::$t"; lua "$t"; echo "::endgroup::"; done
-
-  package:
-    needs: [luacheck, toc, tests]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      # -d: kein Upload, auch kein GitHub-Release. Die Zip mit allen Bibliotheken aus .pkgmeta
-      # landet in .release/.
-      - uses: BigWigsMods/packager@v2
-        with:
-          args: -d
-      - uses: actions/upload-artifact@v4
-        with:
-          name: RetailUI-${{ github.event_name == 'pull_request' && format('pr{0}', github.event.number) || github.ref_name }}-${{ github.sha }}
-          path: .release/*.zip
-          # .release beginnt mit einem Punkt; ohne das hier überspringt upload-artifact den Ordner
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
+  ci:
+    if: ${{ !startsWith(github.event.repository.name, 'template-') }}
+    uses: axelcypher/ci-workflows/.github/workflows/wow-addon.yml@v1
+    with:
+      # Öffentlich: GitHub-hosted. Privat: RUNNER_PROFIL homelab = Docker-Runner, sonst Schalter CI_RUNNER (helen).
+      runs-on: ${{ github.event.repository.private && (vars.RUNNER_PROFIL == 'homelab' && '["self-hosted","homelab"]' || vars.CI_RUNNER == 'helen' && '"helen-linux"' || '"ubuntu-latest"') || '"ubuntu-latest"' }}
+      check-command: python3 tools/check-toc.py
+    secrets: inherit
