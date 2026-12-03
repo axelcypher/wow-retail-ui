@@ -1,0 +1,8 @@
+# Bibliotheken kommen über .pkgmeta (Release) bzw. tools/fetch-libs.sh (lokal)
+*/Libs/Ace3/
+*/Libs/LibEditMode/
+
+# Ausgabe des BigWigs-Packagers
+.release/
+tools/.cache/
+__pycache__/

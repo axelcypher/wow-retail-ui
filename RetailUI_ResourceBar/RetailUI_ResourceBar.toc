@@ -1,0 +1,13 @@
+## Interface: 120107
+## Title: |cffffb100Retail|r UI |cff999999Resource Bar|r
+## Notes: Movable resource bar in the style of the player frame: power bar and class resource with Blizzard's own textures and animations.
+## Notes-deDE: Verschiebbare Ressourcenleiste im Stil des Spielerrahmens: Primär- und Klassenressource mit Blizzards eigenen Texturen und Animationen.
+## Version: @project-version@
+## Dependencies: RetailUI
+## Group: RetailUI
+
+Templates.xml
+ResourceBar.lua
+PowerBar.lua
+ClassResources.lua
+ResourceBarOptions.lua

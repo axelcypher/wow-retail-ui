@@ -1,0 +1,29 @@
+## Interface: 120107
+## Title: |cffffb100Retail|r UI
+## Notes: Core of the Retail UI suite: modules, profiles and Edit Mode positions.
+## Notes-deDE: Kern der Retail-UI-Suite: Module, Profile und Positionen im Bearbeitungsmodus.
+## Version: @project-version@
+## SavedVariables: RetailUIDB
+## IconTexture: Interface\Icons\INV_Misc_Gear_01
+## AddonCompartmentFunc: RetailUI_OnAddonCompartmentClick
+
+Libs\Ace3\LibStub\LibStub.lua
+Libs\Ace3\CallbackHandler-1.0\CallbackHandler-1.0.xml
+Libs\Ace3\AceAddon-3.0\AceAddon-3.0.xml
+Libs\Ace3\AceEvent-3.0\AceEvent-3.0.xml
+Libs\Ace3\AceConsole-3.0\AceConsole-3.0.xml
+Libs\Ace3\AceDB-3.0\AceDB-3.0.xml
+Libs\Ace3\AceLocale-3.0\AceLocale-3.0.xml
+Libs\LibEditMode\embed.xml
+
+Locales\enUS.lua
+Locales\deDE.lua
+
+Init.lua
+UI\Widgets.lua
+UI\ConfigWindow.lua
+UI\FramePicker.lua
+Core\Core.lua
+Core\Modules.lua
+Core\Positions.lua
+Core\SpecProfiles.lua

@@ -1,0 +1,11 @@
+## Interface: 120107
+## Title: |cffffb100Retail|r UI |cff999999Fader|r
+## Notes: Fades UI elements in and out depending on the situation.
+## Notes-deDE: Blendet UI-Elemente je nach Situation weich ein und aus.
+## Version: @project-version@
+## Dependencies: RetailUI
+## Group: RetailUI
+
+Fader.lua
+Conditions.lua
+FaderOptions.lua

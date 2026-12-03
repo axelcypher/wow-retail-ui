@@ -1,0 +1,39 @@
+package-as: RetailUI
+
+# GPL-3.0-or-later (LICENSE im Repo-Wurzelordner): Der Packager legt eine Kopie in jeden Addon-Ordner
+# aus move-folders, damit jeder Ordner den Lizenztext mitbringt.
+license-output: LICENSE
+
+# Bibliotheken werden beim Paketieren geholt, nicht ins Repo eingecheckt.
+# Jedes Addon bringt die Libs mit, die es selbst braucht; LibStub lädt zur Laufzeit
+# jeweils nur die neueste Version. Bei Änderungen auch tools/fetch-libs.sh anpassen.
+externals:
+  RetailUI/Libs/Ace3:
+    url: https://github.com/WoWUIDev/Ace3
+    tag: latest
+  RetailUI_Options/Libs/Ace3:
+    url: https://github.com/WoWUIDev/Ace3
+    tag: latest
+  # Edit-Mode-Anbindung der eigenen Elemente (Kern, Core/Positions.lua)
+  RetailUI/Libs/LibEditMode:
+    url: https://github.com/p3lim-wow/LibEditMode
+    tag: latest
+
+# Alle Addons der Suite landen als eigene Ordner in einer gemeinsamen Zip.
+move-folders:
+  RetailUI/RetailUI: RetailUI
+  RetailUI/RetailUI_Options: RetailUI_Options
+  RetailUI/RetailUI_Fader: RetailUI_Fader
+  RetailUI/RetailUI_ResourceBar: RetailUI_ResourceBar
+
+ignore:
+  - .github
+  - .gitignore
+  - .luacheckrc
+  - tools
+  - README.md
+  - CHANGELOG.md
+
+manual-changelog:
+  filename: CHANGELOG.md
+  markup-type: markdown

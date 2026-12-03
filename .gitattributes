@@ -1,0 +1,12 @@
+# Text standardmäßig normalisieren
+* text=auto
+
+# Bash bricht bei CRLF ab ($'\r': command not found)
+*.sh text eol=lf
+
+# Binärdateien nie umwandeln
+*.tga binary
+*.blp binary
+*.png binary
+*.ttf binary
+*.zip binary
