@@ -82,8 +82,10 @@ CI-Standard WoW (GitHub-hosted Runner, ein neuer Lauf bricht den laufenden ab):
 
 | Ereignis | Was passiert |
 | --- | --- |
-| PR gegen `dev` oder `main`, Push auf `dev`/`main` | `.github/workflows/ci.yml`: luacheck mit den WoW-Globals, TOC-Check (`## Interface` gesetzt, `## Version` vorhanden), Offline-Tests aus `tools/tests/`, Testpaket per BigWigs-Packager als Artefakt des Laufs |
-| Tag `v*` auf `main` | `.github/workflows/release.yml`: TOC-Check gegen den Tag, Packager baut die Zip mit den Bibliotheken aus `.pkgmeta` und legt ein GitHub-Release mit dem Abschnitt aus `CHANGELOG.md` an |
+| PR gegen `dev` oder `main`, Push auf `dev`/`main` | luacheck mit den WoW-Globals, TOC-Check (`## Interface` gesetzt, `## Version` vorhanden, dazu `tools/check-toc.py`), Offline-Tests aus `tools/tests/`, Testpaket per BigWigs-Packager als Artefakt des Laufs (PR und `dev`) |
+| Tag `v*` auf `main` | TOC-Check gegen den Tag, Packager baut die Zip mit den Bibliotheken aus `.pkgmeta` und legt ein GitHub-Release mit dem Abschnitt aus `CHANGELOG.md` an |
+
+Beides steckt im zentralen WoW-Workflow aus [ci-workflows](https://github.com/axelcypher/ci-workflows) (`wow-addon.yml`), den `.github/workflows/ci.yml` aufruft.
 
 Feature-PRs gehen nach `dev`, `main` bekommt nur PRs aus `dev`. Uploads zu CurseForge oder Wago
 gibt es nicht. Lokal prüfen:
