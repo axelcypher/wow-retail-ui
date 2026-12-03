@@ -60,5 +60,7 @@ jobs:
         with:
           name: RetailUI-${{ github.event_name == 'pull_request' && format('pr{0}', github.event.number) || github.ref_name }}-${{ github.sha }}
           path: .release/*.zip
+          # .release beginnt mit einem Punkt; ohne das hier überspringt upload-artifact den Ordner
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
